@@ -30,8 +30,8 @@ namespace simsens {
 
             static void show(
                     const int * distances_mm,
-                    const double min_distance_m,
-                    const double max_distance_m,
+                    const float min_distance_m,
+                    const float max_distance_m,
                     const int width,
                     const int height,
                     const int scaleup)

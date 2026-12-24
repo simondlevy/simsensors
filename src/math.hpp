@@ -27,7 +27,7 @@ namespace simsens {
 
     // https://www.euclideanspace.com/maths/geometry/rotations/conversions/angleToEuler/index.htm
     static void rotation_to_euler(const Rotation & rotation, Vec3 & angles,
-            double TOL = 2e-2)
+            float TOL = 2e-2)
     {
         const auto x = rotation.x;
         const auto y = rotation.y;
@@ -59,11 +59,11 @@ namespace simsens {
 
     // https://gist.github.com/kylemcdonald/6132fc1c29fd3767691442ba4bc84018
     static bool line_segments_intersect(
-            const double x1, const double y1,
-            const double x2, const double y2,
-            const double x3, const double y3,
-            const double x4, const double y4,
-            double & px, double & py)
+            const float x1, const float y1,
+            const float x2, const float y2,
+            const float x3, const float y3,
+            const float x4, const float y4,
+            float & px, float & py)
     {
         const auto denom = (y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1);
 
@@ -86,19 +86,19 @@ namespace simsens {
         return false;
     }
 
-    static double sqr(const double x)
+    static float sqr(const float x)
     {
         return x * x;
     }
 
-    static double intersect_with_wall(
+    static float intersect_with_wall(
             const Vec3 robot_location,
-            const double azimuth_angle,
-            const double elevation_angle,
+            const float azimuth_angle,
+            const float elevation_angle,
             const Wall & wall,
             Vec3 * intersection=nullptr)
     {
-        static constexpr double MAX_WORLD_DIM_M = 20; // arbitrary
+        static constexpr float MAX_WORLD_DIM_M = 20; // arbitrary
 
         // Calculate beam endpoints
         const auto beam_start_xy = Vec2(robot_location.x, robot_location.y);
@@ -118,7 +118,7 @@ namespace simsens {
 
         // If beam ((x1,y1),(x2,y2)) intersects with with wall
         // ((x3,y3),(x4,y4)) 
-        double px=0, py=0;
+        float px=0, py=0;
         if (line_segments_intersect(
                     beam_start_xy.x, beam_start_xy.y,
                     beam_end_xy.x, beam_end_xy.y,

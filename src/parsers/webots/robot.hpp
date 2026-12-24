@@ -49,7 +49,7 @@ namespace simsens {
 
                         if (in_rangefinder) {
 
-                            ParserUtils::try_parse_double(line, "fieldOfView",
+                            ParserUtils::try_parse_float(line, "fieldOfView",
                                     rangefinder.field_of_view_radians);
 
                             ParserUtils::try_parse_int(line, "width",
@@ -58,10 +58,10 @@ namespace simsens {
                             ParserUtils::try_parse_int(line, "height",
                                     rangefinder.height);
 
-                            ParserUtils::try_parse_double(
+                            ParserUtils::try_parse_float(
                                     line, "minRange",
                                     rangefinder.min_distance_m);
-                            ParserUtils::try_parse_double(
+                            ParserUtils::try_parse_float(
                                     line, "maxRange", 
                                     rangefinder.max_distance_m);
 

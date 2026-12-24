@@ -53,18 +53,18 @@ namespace simsens {
                         pose.phi, pose.theta, pose.psi);
             }
 
-            double yinvert(const double y)
+            float yinvert(const float y)
             {
                 return y_inverted ? -y : y;
             }
 
             // Arbitrary limits
-            static constexpr double COLLISION_TOLERANCE_M = 0.05;
+            static constexpr float COLLISION_TOLERANCE_M = 0.05;
 
             static bool intersect_with_wall_at_azimuth(
                     const Vec3 & robot_location,
                     const Wall & wall,
-                    const double azimuth)
+                    const float azimuth)
             {
                 return intersect_with_wall(
                         robot_location,

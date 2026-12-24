@@ -22,29 +22,29 @@ namespace simsens {
 
     class Vec2 {
         public:
-            double x, y;
+            float x, y;
             Vec2() = default;
             Vec2& operator=(const Vec2&) = default;
-            Vec2(const double x, const double y) : x(x), y(y) {}
+            Vec2(const float x, const float y) : x(x), y(y) {}
             Vec2(const Vec2 & other) : x(other.x), y(other.y) { }
     };
 
     class Vec3 {
         public:
-            double x, y, z;
+            float x, y, z;
             Vec3() = default;
             Vec3& operator=(const Vec3&) = default;
-            Vec3(const double x, const double y, const double z) : x(x), y(y), z(z) {}
+            Vec3(const float x, const float y, const float z) : x(x), y(y), z(z) {}
             Vec3(const Vec3 & other) : x(other.x), y(other.y), z(other.z) { }
     };
 
     class Pose {
         public:
-            double x, y, z, phi, theta, psi;
+            float x, y, z, phi, theta, psi;
             Pose() = default;
             Pose& operator=(const Pose&) = default;
-            Pose(const double x, const double y, const double z,
-                    const double phi, const double theta, const double psi)
+            Pose(const float x, const float y, const float z,
+                    const float phi, const float theta, const float psi)
                 : x(x), y(y), z(z), phi(phi), theta(theta), psi(psi) {}
             Pose(const Pose & other)
                 : x(other.x), y(other.y), z(other.z),
@@ -54,7 +54,7 @@ namespace simsens {
     // https://www.cyberbotics.com/doc/reference/transform?version=cyberbotics:R2019a-rev1
     class Rotation {
         public:
-            double x, y, z, alpha;
+            float x, y, z, alpha;
             Rotation() = default;
             Rotation& operator=(const Rotation&) = default;
             Rotation(const Rotation & other)

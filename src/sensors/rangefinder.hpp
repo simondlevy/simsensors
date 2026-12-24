@@ -31,8 +31,8 @@ namespace simsens {
 
             int width;
             int height; 
-            double min_distance_m;
-            double max_distance_m;
+            float min_distance_m;
+            float max_distance_m;
 
             void read(const Pose & robot_pose, World & world,
                     int * distances_mm)
@@ -45,18 +45,18 @@ namespace simsens {
                     Vec3 rangefinder_angles= {};
                     rotation_to_euler(rotation, rangefinder_angles);
 
-                    const double azimuth =
+                    const float azimuth =
                         robpose.psi + rangefinder_angles.z + 
                         (width == 1 ? 0 :
                          (k / (width - 1.) - 0.5) * field_of_view_radians);
 
-                    const double elevation = robpose.theta + rangefinder_angles.y; 
+                    const float elevation = robpose.theta + rangefinder_angles.y; 
 
                     const Vec3 location =
                         Vec3{robpose.x, robpose.y, robpose.z};
 
                     // Run a classic calculate-min loop to get distance to closest wall
-                    double dist = INFINITY;
+                    float dist = INFINITY;
                     Vec3 intersection = {};
                     for (auto wall : world.walls) {
                         const auto newdist = intersect_with_wall(
@@ -99,7 +99,7 @@ namespace simsens {
 
         private:
 
-            double field_of_view_radians;
+            float field_of_view_radians;
             Vec3 translation;
             Rotation rotation;
             string name;

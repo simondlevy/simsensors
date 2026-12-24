@@ -36,8 +36,8 @@ namespace simsens {
 
         public:
 
-            static bool try_parse_double(const string line, const string field_name,
-                    double & value) 
+            static bool try_parse_float(const string line, const string field_name,
+                    float & value) 
             {
                 if (string_contains(line, field_name)) {
                     const auto toks = split_string(line, ' ');
