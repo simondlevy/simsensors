@@ -1,1 +1,1 @@
-<img src="media/twoexit.png>
+<img src="media/twoexit.png">
